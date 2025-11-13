@@ -31,6 +31,8 @@ const preloadAllImages = () => {
     isLoading = true
     imgLoading.style.display = 'flex'
     notMore.style.display = 'none'
+    // 清空容器，移除占位模板项，实现整体上移一位
+    imgItemsContainer.innerHTML = ''
     let loadedCnt = 0
     const total = imageList.length
     imageList.forEach(src => {
