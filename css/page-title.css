@@ -2,6 +2,7 @@
 .img-display-page__title {
     position: relative;
     width: 100%;
+    height:100vh;
     padding: var(--page-title-p);
     display: flex;
     flex-direction: column;
@@ -11,12 +12,12 @@
 }
 
 .img-display-page__title h1 {
-    color: var(--page-title-text-c);
+    color: var(--page-title-text-d);
     font-size: var(--page-title-text-size);
 }
 
 .img-display-page__title p {
     margin-top: .5rem;
-    color: var(--page-sub-title-text-c);
+    color: var(--page-sub-title-text-d);
     font-size: var(--page-sub-title-text-size);
 }

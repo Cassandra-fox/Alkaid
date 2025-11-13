@@ -3,40 +3,20 @@ const imgItemsContainer = document.querySelector('.img-display-page__img-item-co
 // 获取页面中的图片展示项模板
 const imgItemTemplate = document.querySelectorAll('.img-item')[0]
 
-// 图片展示项最大数量
-const imgItemMaxCnt = 3
-// 每次生成的图片展示项个数
-const imgItemCreateCntPer = 1
-// 图片宽高所允许的范围
-const imgSizeMin = 1080
-const imgSizeMax = 1920
-
-/**
- * 生成指定范围的随机整数，随机数的生成区间为 [min, max]
- * @param {*} min 
- * @param {*} max 
- * @returns 
- */
-const genRandInt = (min, max) => {
-    return Math.floor(Math.random() * (max - min + 1) + min)
-}
-
-/**
- * 生成随机的图片大小
- * 
- * @param {*} min 图片大小范围的最小值
- * @param {*} max 图片大小范围的最大值
- * @return 图片的宽高组成的对象
- */
-const genRandImgSize = (min, max) => {
-    return {
-        width: genRandInt(min, max),
-        height: genRandInt(min, max)
-    }
-}
+// 顺序图片列表（一次性预加载）
+const imageList = [
+    './img/info/初遇.jpg',
+    './img/info/叶塞法师塔.jpg',
+    './img/info/乐园小房子.jpg',
+    './img/info/灵界森林.jpg',
+    './img/info/帝国.jpg',
+    './img/info/开屏-雾隐都市.webp',
+    './img/info/神弃双子塔.jpg'
+]
 
 // 当前是否可以调用处理函数 —— genImgItems
-let isInvoke = true
+// 是否正在加载（占位用于兼容原逻辑，可扩展）
+let isLoading = false
 
 // 图片加载中
 const imgLoading = document.querySelector('.img-display-page__loading')
@@ -44,79 +24,45 @@ const imgLoading = document.querySelector('.img-display-page__loading')
 const notMore = document.querySelector('.img-display-page__not-more')
 
 /**
- * 生成图片展示项
+ * 一次性预加载全部图片并加入页面
  */
-const genImgItems = () => {
-    // 获取页面中图片展示项的个数
-    let imgItemCnt = document.querySelectorAll('.img-item').length
-    // 如果超过指定的页面中允许的最大个数
-    if (imgItemCnt >= imgItemMaxCnt) {
-        notMore.style.display = 'flex'
-        return
-    } else {
-        notMore.style.display = 'none'
-    }
-    // 显示图片加载中
+const preloadAllImages = () => {
+    if (isLoading) return
+    isLoading = true
     imgLoading.style.display = 'flex'
-    // 记录新增的图片展示项是否全部图片访问完成
-    let isShowImgCnt = { cnt: 0 }
-    // 创建 isShowImgCnt 的代理，以达到能够监听其的目的
-    const isShowImgCntProxy = new Proxy(isShowImgCnt, {
-        // target-被代理的对象, property-修改属性, value-新属性值
-        set(target, property, value) {
-            target[property] = value
-            // 所有的新增图片在页面中完成显示，允许再次调用 genImgItems
-            if (isShowImgCnt.cnt === imgItemCreateCntPer) {
-                // 隐藏图片加载中
-                imgLoading.style.display = 'none'
-                isInvoke = true
-            }
-        }
+    notMore.style.display = 'none'
+    let loadedCnt = 0
+    const total = imageList.length
+    imageList.forEach(src => {
+        const tempImg = new Image()
+        tempImg.onload = () => handleFinish(tempImg, src)
+        tempImg.onerror = () => handleFinish(null, src)
+        tempImg.src = src
     })
-    // 生成图片展示项
-    for (let i = 0; i < imgItemCreateCntPer; i++) {
-        // 根据模板克隆图片展示项，true 表示深度克隆
+    function handleFinish(imgObj, src) {
+        // 克隆模板
         let imgItem_clone = imgItemTemplate.cloneNode(true)
-        // 生成随机图片地址
-        let imgSize = genRandImgSize(imgSizeMin, imgSizeMax)
-        // let randInt = genRandInt(1, 100) // 防止大小一样走浏览器缓存展示相同图片
-        // let imgSrc = `https://picsum.photos/${imgSize.width}/${imgSize.height}?random=${randInt}`
-        let imgSrc = `https://picsum.photos/${imgSize.width}/${imgSize.height}`
-        // 修改元素图片地址
         let img = imgItem_clone.querySelector('img')
-        img.src = imgSrc
-        // 为图片元素添加图片显示成功事件
-        img.addEventListener('load', () => {
-            // 加入页面中
-            imgItemsContainer.appendChild(imgItem_clone);
-            isShowImgCntProxy.cnt++
-        })
-        // 为图片元素添加图片显示失败事件
-        img.addEventListener('error', () => {
-            console.log(imgSrc + '图片显示失败');
+        if (imgObj) {
+            img.src = src
+        } else {
+            console.log(src + ' 加载失败，用占位图替换')
             img.src = './assets/img-01.jpg'
-            // 加入页面中
-            imgItemsContainer.appendChild(imgItem_clone);
-            isShowImgCntProxy.cnt++
-        })
+        }
+        imgItemsContainer.appendChild(imgItem_clone)
+        loadedCnt++
+        if (loadedCnt === total) {
+            // 全部完成
+            imgLoading.style.display = 'none'
+            notMore.style.display = 'flex'
+            isLoading = false
+            // 触发一次滚动事件让展示逻辑刷新
+            document.dispatchEvent(new Event('scroll'))
+        }
     }
 }
 
-/**
- * 节流函数，执行要进行调用的函数要在上一次调用之后
- * 
- * @param {*} handler 
- * @param {*} delay 
- */
-const throttle = (handler, delay) => {
-    // 可以调用，才执行调用函数
-    if (isInvoke) {
-        // 标记当前不可继续调用
-        isInvoke = false
-        // 调用处理函数
-        handler.apply(this)
-    }
-}
+// 不再需要节流与滚动触发，保留防抖可选（当前未使用）
 
 /**
  * 事件处理函数防抖，防止短时间内事件处理函数被重复调用执行。
@@ -138,8 +84,8 @@ const debounce2 = (handler, delay) => {
     }
 }
 
-// 生成图片展示项
-throttle(genImgItems)
+// 一次性预加载全部图片
+preloadAllImages()
 
 // 绑定滚动事件
 window.addEventListener('scroll', debounce2(() => {
