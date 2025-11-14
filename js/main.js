@@ -1,3 +1,5 @@
+import 'animate.css';
+
 // 图片数据列表（按序展示）
 const imageDataList = [
     { id: 'img-1', src: './img/info/初遇.jpg', title: '初遇', description: '琴宁岛的下午两点钟，阳光最热烈的时候，我和站在面前的男生，因为久别重逢，一同微笑起来。', time: '2020' },
