@@ -1,12 +1,12 @@
 // 图片数据列表（按序展示）
 const imageDataList = [
-    { id: 'img-1', src: './img/info/初遇.jpg', title: '初遇', description: '琴宁岛的下午两点钟，阳光最热烈的时候，我和站在面前的男生，因为久别重逢，一同微笑起来。', time: '2020' },
-    { id: 'img-2', src: './img/info/叶塞法师塔.jpg', title: '叶塞大陆', description: '大概，世事往往不能尽如人意<br>于是，我们只能对着天空许下愿望<br>这小小的心愿就像星星<br>它点亮属于我们彼此的小奇迹', time: '2020' },
-    { id: 'img-3', src: './img/info/乐园小房子.jpg', title: '乐园', description: '我走了很远，穿越星系，也踏过乐园中一寸又一寸土地。我曾以为，我所有的行走，是为了让乐园重生。<br>而现在，我终于明白了，我真正的归途，是走到他面前。', time: '2021' },
-    { id: 'img-4', src: './img/info/灵界森林.jpg', title: '灵界', description: '我曾听人说，在某个文明的语言中，<br>银河被冠以鹿跃的名字。<br>而那一夜，鹿灵就在我面前越过生死的界限，<br>化作照映天地的漫漫星河。<br>如今生机在灵界毁败的遗迹中苏醒，<br>星河汇流之下，数不尽的草叶复生，花影摇荡。<br>我站在此处，就如同被星辉与春日环拥。', time: '2021' },
-    { id: 'img-5', src: './img/info/帝国.jpg', title: '帝国', description: '星之提督站在那里，缓缓偏首望来一眼。<br>眼中浮现的笑意如同雪底春风，划过他的眉梢、唇畔。', time: '2022' },
-    { id: 'img-6', src: './img/info/开屏-雾隐都市.webp', title: '雾隐都市', description: '就如他灵火印记的形状一般——<br>他的本性便是那盏提灯，总是默默燃烧照耀他人。<br>世事之艰险或许会迫使他如萤火般委身夜色，但身披的光华永远不灭。<br>"即便坠于污泥，光也依然有回归苍穹的本心。"', time: '2023' },
-    { id: 'img-7', src: './img/info/神弃双子塔.jpg', title: '神弃之地', description: '这片与世隔绝的山林，是我曾休憩的理想乡<br>我终将离开此地，与春日和烛火一同<br>有人似海岸送船只远航，如在夜路赠一肩星光<br>无法回头，誓达彼岸', time: '2024' }
+    { id: 'img-1', src: './img/info/初遇.jpg', title: '初遇', description: '琴宁岛的下午两点钟，阳光最热烈的时候，我和站在面前的男生，因为久别重逢，一同微笑起来。', time: '2020', link: '../pages/xianDai/xianDai.html' },
+    { id: 'img-2', src: './img/info/叶塞法师塔.jpg', title: '叶塞大陆', description: '大概，世事往往不能尽如人意<br>于是，我们只能对着天空许下愿望<br>这小小的心愿就像星星<br>它点亮属于我们彼此的小奇迹', time: '2020', link: '#' },
+    { id: 'img-3', src: './img/info/乐园小房子.jpg', title: '乐园', description: '我走了很远，穿越星系，也踏过乐园中一寸又一寸土地。我曾以为，我所有的行走，是为了让乐园重生。<br>而现在，我终于明白了，我真正的归途，是走到他面前。', time: '2021', link: '#' },
+    { id: 'img-4', src: './img/info/灵界森林.jpg', title: '灵界', description: '我曾听人说，在某个文明的语言中，<br>银河被冠以鹿跃的名字。<br>而那一夜，鹿灵就在我面前越过生死的界限，<br>化作照映天地的漫漫星河。<br>如今生机在灵界毁败的遗迹中苏醒，<br>星河汇流之下，数不尽的草叶复生，花影摇荡。<br>我站在此处，就如同被星辉与春日环拥。', time: '2021', link: '#' },
+    { id: 'img-5', src: './img/info/帝国.jpg', title: '帝国', description: '星之提督站在那里，缓缓偏首望来一眼。<br>眼中浮现的笑意如同雪底春风，划过他的眉梢、唇畔。', time: '2022', link: '#' },
+    { id: 'img-6', src: './img/info/开屏-雾隐都市.webp', title: '雾隐都市', description: '就如他灵火印记的形状一般——<br>他的本性便是那盏提灯，总是默默燃烧照耀他人。<br>世事之艰险或许会迫使他如萤火般委身夜色，但身披的光华永远不灭。<br>"即便坠于污泥，光也依然有回归苍穹的本心。"', time: '2023', link: '#' },
+    { id: 'img-7', src: './img/info/神弃双子塔.jpg', title: '神弃之地', description: '这片与世隔绝的山林，是我曾休憩的理想乡<br>我终将离开此地，与春日和烛火一同<br>有人似海岸送船只远航，如在夜路赠一肩星光<br>无法回头，誓达彼岸', time: '2024', link: '#' }
 ]
 
 // 图片展示项展示效果类名
@@ -64,12 +64,25 @@ const createImgItem = (imageData) => {
     
     const title = imgItem.querySelector('.title')
     title.textContent = imageData.title || imageData.id
-    
+
     const description = imgItem.querySelector('.description')
     description.innerHTML = imageData.description || imageData.id
-    
+
     const time = imgItem.querySelector('.time')
     time.textContent = imageData.time || imageData.id
+
+    const content = imgItem.querySelector('.content')
+    if (content) {
+        const link = document.createElement('a')
+        link.className = 'img-item__link'
+        link.href = imageData.link || '#'
+
+        while (content.firstChild) {
+            link.appendChild(content.firstChild)
+        }
+
+        content.appendChild(link)
+    }
     
     return imgItem
 }

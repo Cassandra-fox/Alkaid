@@ -13,3 +13,9 @@ img {
     height: 100%;
     object-fit: contain;
 }
+
+/* 统一链接的样式 */
+a {
+    text-decoration: none;
+    color: inherit;
+}
