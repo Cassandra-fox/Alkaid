@@ -45,7 +45,7 @@ body {
   touch-action: pan-y;
 }
 
-.carousel-stage::before,
+/* .carousel-stage::before,
 .carousel-stage::after {
   content: "";
   position: absolute;
@@ -59,7 +59,7 @@ body {
 .carousel-stage::after {
   inset: 30% 15% 5%;
   filter: blur(40px);
-}
+} */
 
 .carousel-ring {
   position: absolute;
@@ -86,13 +86,46 @@ body {
   justify-content: center;
   transform-style: preserve-3d;
   transform: rotateY(var(--card-angle)) translateZ(var(--ring-radius)) translateY(-50%) rotateY(180deg) scale(var(--card-scale, 1));
-  background: linear-gradient(160deg, rgba(20, 21, 40, 0.9), rgba(20, 24, 55, 0.6));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* background: linear-gradient(160deg, rgba(20, 21, 40, 0.9), rgba(20, 24, 55, 0.6)); */
+  /* border: 1px solid rgba(255, 255, 255, 0.08); */
   box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(6px);
+  /* backdrop-filter: blur(6px); */
   text-align: center;
   transition: opacity 0.35s ease, transform 0.35s ease;
   pointer-events: none;
+}
+
+/* 仅对有正反面的卡片开启交互以支持 hover 反转 */
+.carousel-card.has-flip {
+  pointer-events: auto;
+}
+
+/* 翻转容器与双面样式，复用示例.html 的交互思路 */
+.carousel-card .flip {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.carousel-card .face {
+  backface-visibility: hidden;
+  transition: transform 0.7s;
+}
+
+/* 背面覆盖在正面之上 */
+.carousel-card .face.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* 悬停时正反面互换可见性 */
+.carousel-card.has-flip:hover .face.front {
+  transform: rotateY(-180deg);
+}
+
+.carousel-card.has-flip:hover .face.back {
+  transform: rotateY(0deg);
 }
 
 .carousel-card,
@@ -108,6 +141,12 @@ body {
   object-fit: contain;
   background: rgba(10, 10, 18, 0.55);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* 让背面图片自适应覆盖到 flip 容器高度 */
+.carousel-card .face.back img {
+  height: 100%;
+  max-height: none;
 }
 
 .carousel-card figcaption {
